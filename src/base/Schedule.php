@@ -264,8 +264,12 @@ abstract class Schedule extends SavableComponent implements ScheduleInterface
     {
         if (static::isRunnable()) {
             foreach ($this->getActiveTimers() as $timer) {
+                // Timers return 6 fields (with a year). omnilight/yii2-scheduling 1.2+ uses
+                // dragonmantank/cron-expression 3, which only accepts 5; 1.1.x accepts both.
+                $fields = preg_split('/\s+/', trim($timer->getCronExpression()));
+
                 $builder->call([$this, 'run'])
-                    ->cron($timer->getCronExpression());
+                    ->cron(implode(' ', array_slice($fields, 0, 5)));
             }
 
         }
