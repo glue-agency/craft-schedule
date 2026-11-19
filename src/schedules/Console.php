@@ -71,21 +71,38 @@ class Console extends Schedule
     /**
      * Build the command array.
      *
+     * The arguments field is split into separate process arguments, so a
+     * schedule can pass an option next to a value (`news --offset=hour`).
+     * Passed as one string, the command received it as a single argument.
+     *
      * @return array
      */
     public function buildCommand(): array
     {
-        $command = [
-            PHP_BINARY,
-            self::CRAFT_CLI_SCRIPT,
-            $this->command,
-            $this->arguments,
-        ];
+        $command = array_merge(
+            [PHP_BINARY, self::CRAFT_CLI_SCRIPT, $this->command],
+            $this->splitArguments((string) $this->arguments),
+        );
         if ($this->user) {
             $command = array_merge(['sudo -u', $this->user], $command);
         }
 
         return $command;
+    }
+
+    /**
+     * Split the arguments field the way a shell would: on whitespace, keeping
+     * a single- or double-quoted value whole (without its quotes). An empty
+     * field passes no argument.
+     *
+     * @param string $arguments
+     * @return string[]
+     */
+    protected function splitArguments(string $arguments): array
+    {
+        preg_match_all('/"([^"]*)"|\'([^\']*)\'|(\S+)/', $arguments, $matches, PREG_SET_ORDER);
+
+        return array_map(fn (array $match): string => $match[3] ?? $match[2] ?? $match[1], $matches);
     }
 
     /**
