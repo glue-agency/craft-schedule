@@ -264,7 +264,7 @@ class SchedulesController extends Controller
                 $timer->month = $datetime->format('m');
                 $timer->day = $datetime->format('d');
                 $timer->hour = $datetime->format('H');
-                $timer->minute = $datetime->format('m');
+                $timer->minute = $datetime->format('i');
             }
             if (!$timers->saveTimer($timer)) {
                 dd($timer, $timer->getErrors());
