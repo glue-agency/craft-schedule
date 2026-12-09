@@ -51,7 +51,7 @@ class Plugin extends \craft\base\Plugin
     /**
      * @var string
      */
-    public string $schemaVersion = '0.4.0';
+    public string $schemaVersion = '0.4.1';
 
     /**
      * @var ?string

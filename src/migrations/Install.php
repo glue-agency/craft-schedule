@@ -38,7 +38,6 @@ class Install extends Migration
             'id' => $this->primaryKey(),
             'groupId' => $this->integer(),
             'name' => $this->string()->notNull(),
-            'handle' => $this->string()->notNull(),
             'description' => $this->string(),
             'type' => $this->string()->notNull(),
             'user' => $this->string(),
@@ -55,7 +54,6 @@ class Install extends Migration
         ]);
 
         $this->createIndex(null, '{{%schedules}}', 'groupId');
-        $this->createIndex(null, '{{%schedules}}', 'handle', true);
         $this->createIndex(null, '{{%schedules}}', 'type');
         $this->createIndex(null, '{{%schedules}}', 'dateCreated');
         $this->createIndex(null, '{{%schedules}}', ['sortOrder', 'dateCreated']);
