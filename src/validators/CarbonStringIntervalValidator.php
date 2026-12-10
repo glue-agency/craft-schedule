@@ -8,7 +8,7 @@
 namespace GlueAgency\schedule\validators;
 
 use Carbon\CarbonInterval;
-use Carbon\Exceptions\InvalidIntervalException;
+use InvalidArgumentException;
 use yii\validators\Validator;
 use function Tinify\validate;
 
@@ -38,7 +38,9 @@ class CarbonStringIntervalValidator extends Validator
             }
 
             return null;
-        } catch(InvalidIntervalException $e) {
+        } catch(InvalidArgumentException $e) {
+            // Carbon 2 returns null for a string it can't read, Carbon 3 throws
+            // InvalidFormatException; both its exceptions extend InvalidArgumentException.
             return ['Not a valid Carbon interval "{value}"', ['value' => $value]];
         }
     }
